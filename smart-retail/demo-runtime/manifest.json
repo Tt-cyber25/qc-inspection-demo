@@ -1,0 +1,29 @@
+{
+  "core": {
+    "wasm": "py-314.0.8/pyodide.asm.wasm",
+    "stdlib": "py-314.0.8/python_stdlib.zip",
+    "lock": "py-314.0.8/pyodide-lock.json",
+    "asm": "py-314.0.8/pyodide.asm.classic.js"
+  },
+  "wheels": [
+    "wheels/annotated_doc-0.0.4-py3-none-any.whl",
+    "wheels/annotated_types-0.7.0-py3-none-any.whl",
+    "wheels/anyio-4.13.0-py3-none-any.whl",
+    "wheels/dnspython-2.8.0-py3-none-any.whl",
+    "wheels/email_validator-2.3.0-py3-none-any.whl",
+    "wheels/fastapi-0.136.1-py3-none-any.whl",
+    "wheels/idna-3.11-py3-none-any.whl",
+    "wheels/pycryptodome-3.23.0-cp37-abi3-pyemscripten_2026_0_wasm32.whl",
+    "wheels/pydantic-2.12.5-py3-none-any.whl",
+    "wheels/pydantic_core-2.41.5-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+    "wheels/pydantic_settings-2.12.0-py3-none-any.whl",
+    "wheels/python_dotenv-1.2.4-py3-none-any.whl",
+    "wheels/sniffio-1.3.1-py3-none-any.whl",
+    "wheels/sqlalchemy-2.0.48-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+    "wheels/starlette-1.0.0-py3-none-any.whl",
+    "wheels/typing_extensions-4.15.0-py3-none-any.whl",
+    "wheels/typing_inspection-0.4.2-py3-none-any.whl",
+    "wheels/tzdata-2025.3-py2.py3-none-any.whl"
+  ],
+  "backend": "backend-c286c97f8d5e.zip"
+}
