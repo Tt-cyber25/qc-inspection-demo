@@ -218,6 +218,7 @@ async function migrateLegacy(){ // order lists uploaded with the old screen: tur
  if(n){LEGACY=null;try{localStorage.removeItem('ltk_orders')}catch(e){}}}
 async function loadAll(force){if(LOADING&&!force)return LOADING;LOADING=(async()=>{const c=core();MODE=pickMode();
  if(LEGACY===null){const l=lsGet('ltk_orders',null);LEGACY=(c&&c.S&&c.S.orders&&Object.keys(c.S.orders).length?c.S.orders:l)||{}}
+ if(MODE==='claude'&&!Object.keys(LEGACY).length){try{const DB=c.caps().DB,q=await DB.collection('orders').get(),L={};for(const d of q.docs){const m=c.thaw?c.thaw(d.data()):d.data();let js='';for(let i=0;i<(m.parts||0);i++){const p=await DB.doc('orders/'+d.id+'/rows/p'+i).get();js+=(p.data()||{}).s||''}if(js)(L[m.brand]=L[m.brand]||{})[m.season]={upd:m.upd,file:m.file,cols:m.cols,rows:JSON.parse(js)}}LEGACY=L}catch(e){}}
  try{const cache=await IDB.get('cache_'+MODE);if(cache&&!LOADED){ITEMS=cache;rebuild()}}catch(e){}
  try{ITEMS=await BK[MODE].list();LAST_ERR='';LOADED=true;await migrateLegacy();try{if(MODE!=='local')await IDB.put('cache_'+MODE,ITEMS)}catch(e){}}
  catch(e){LAST_ERR=(e&&e.message)||'error';if(/failed to fetch|network|load failed/i.test(LAST_ERR))LAST_ERR='No internet: showing the copy saved on this device'}
